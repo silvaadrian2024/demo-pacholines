@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacholines Clothing · Playeras y sudaderas por mayoreo en Juárez (demo)</title>
+<meta name="description" content="Demostración de página con catálogo y pedido directo a WhatsApp para Pacholines Clothing, mayoreo desde 10 piezas en Ciudad Juárez.">
+<style>
+  :root{
+    --tinta:#111315; --humo:#5c6470; --linea:#e4e6ea; --fondo:#f7f7f5; --blanco:#fff;
+    --negro:#141414; --acento:#d4552b; --verde:#1f7a4d; --radio:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+    font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .env{max-width:1120px;margin:0 auto;padding:0 18px}
+  .aviso{background:var(--tinta);color:#fff;font-size:12.5px;text-align:center;padding:9px 14px;letter-spacing:.2px}
+  .aviso b{color:#ffd9c9}
+  header{position:sticky;top:0;z-index:20;background:rgba(247,247,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+  .barra{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0}
+  .marca{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px;font-size:17px;text-transform:uppercase}
+  .marca i{width:30px;height:30px;border-radius:9px;background:var(--negro);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800}
+  .marca small{display:block;font-size:10.5px;letter-spacing:1.6px;color:var(--humo);font-weight:600;text-transform:uppercase}
+  nav{display:flex;gap:18px;font-size:14px;color:var(--humo)}
+  nav a{text-decoration:none}
+  nav a:hover{color:var(--tinta)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:650;
+    padding:11px 18px;border-radius:999px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+  .btn:active{transform:translateY(1px)}
+  .btn-ya{background:#25d366;color:#08321c;box-shadow:0 6px 18px rgba(37,211,102,.28)}
+  .btn-oscuro{background:var(--negro);color:#fff}
+  .btn-claro{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:46px 0 40px}
+  .hero h1{font-size:clamp(30px,4.2vw,50px);line-height:1.05;margin:0 0 16px;letter-spacing:-1px}
+  .hero h1 span{color:var(--acento)}
+  .hero p{color:var(--humo);font-size:17px;margin:0 0 24px;max-width:44ch}
+  .hero .acciones{display:flex;flex-wrap:wrap;gap:12px}
+  .hero .foto{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:#e9e7e2}
+  .hero .foto img{width:100%;height:100%;object-fit:cover}
+  .sello{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:14px;padding:10px 14px;font-size:12.5px;line-height:1.3;box-shadow:0 10px 24px rgba(0,0,0,.16)}
+  .sello b{display:block;font-size:14px}
+  .tiras{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 0 34px}
+  .tira{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:13px 15px;font-size:13px}
+  .tira b{display:block;font-size:14px;margin-bottom:3px}
+  .tira span{color:var(--humo)}
+  h2{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.5px;margin:0 0 6px}
+  .sub{color:var(--humo);margin:0 0 22px;font-size:15px}
+  .cat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-bottom:14px}
+  .item{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column}
+  .item .foto{aspect-ratio:4/5;background:#eeece8;overflow:hidden}
+  .item .foto img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .item:hover .foto img{transform:scale(1.05)}
+  .item .cuerpo{padding:13px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .item h3{font-size:14.5px;margin:0;line-height:1.3}
+  .item .precio{font-weight:750;font-size:16px}
+  .item .precio small{font-weight:500;color:var(--humo);font-size:11.5px;display:block}
+  .item .pie{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+  .item button{font:inherit;font-size:13px;font-weight:650;border:1px solid var(--tinta);background:#fff;color:var(--tinta);
+    border-radius:999px;padding:7px 13px;cursor:pointer}
+  .item button:hover{background:var(--tinta);color:#fff}
+  .bodega{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;background:#fff;border:1px solid var(--linea);
+    border-radius:22px;overflow:hidden;margin:44px 0}
+  .bodega img{width:100%;height:100%;object-fit:cover;min-height:260px}
+  .bodega .texto{padding:28px 30px 30px}
+  .bodega ul{margin:14px 0 0;padding-left:18px;color:var(--humo);font-size:14.5px}
+  .bodega li{margin-bottom:7px}
+  .pedido{background:var(--negro);color:#fff;border-radius:22px;padding:30px;margin:0 0 46px}
+  .pedido h2{color:#fff;margin-bottom:4px}
+  .pedido .sub{color:#a9a9a9}
+  .lineas{display:flex;flex-direction:column;gap:9px;margin:16px 0 18px}
+  .linea-p{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:10px 13px;border-radius:11px;background:rgba(255,255,255,.07)}
+  .linea-p b{font-weight:650}
+  .linea-p .quitar{border:0;background:transparent;color:#ff9b7a;cursor:pointer;font:inherit;font-size:12.5px}
+  .vacio{color:#9a9a9a;font-size:14px;padding:14px 0}
+  .resumen{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.16);padding-top:16px}
+  .resumen .tot b{font-size:26px;display:block;line-height:1.15}
+  .resumen .tot span{font-size:12.5px;color:#a9a9a9}
+  .nota-legal{font-size:11.5px;color:#8d8d8d;margin-top:16px}
+  footer{border-top:1px solid var(--linea);padding:26px 0 40px;color:var(--humo);font-size:13px}
+  footer .dos{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .flotante{position:fixed;right:18px;bottom:18px;z-index:30;box-shadow:0 14px 30px rgba(0,0,0,.22)}
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;padding-top:26px}
+    .tiras{grid-template-columns:1fr 1fr}
+    .cat{grid-template-columns:1fr 1fr}
+    .bodega{grid-template-columns:1fr}
+    nav{display:none}
+  }
+  @media(max-width:520px){
+    .cat{grid-template-columns:1fr}
+    .tiras{grid-template-columns:1fr}
+    header .btn-ya{padding:9px 14px;font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<div class="aviso"><b>Demostración</b> · así se vería tu página en Mi Local Digital. Los precios son de ejemplo, no son tuyos.</div>
+
+<header>
+  <div class="env">
+    <div class="barra">
+      <div class="marca">
+        <i>P</i>
+        <div>Pacholines Clothing<small>Mayoreo · Ciudad Juárez</small></div>
+      </div>
+      <nav>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#bodega">La bodega</a>
+        <a href="#pedido">Pedido</a>
+      </nav>
+      <a class="btn btn-ya" id="ctaWpp" href="#">Pedir por WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main class="env">
+
+  <section class="hero">
+    <div>
+      <h1>Playeras y sudaderas<br>por <span>mayoreo desde 10 piezas</span>.</h1>
+      <p>Entregas en todo Ciudad Juárez y envíos a todo México. Tu pedido se arma aquí y llega a tu WhatsApp con el detalle, sin escribir nada a mano.</p>
+      <div class="acciones">
+        <a class="btn btn-oscuro" href="#catalogo">Ver catálogo</a>
+        <a class="btn btn-claro" id="ctaWpp2" href="#">Preguntar por WhatsApp</a>
+      </div>
+    </div>
+    <div class="foto">
+      <img src="img/rack.webp" alt="Rack con playeras dobladas en la bodega">
+      <div class="sello"><b>10 piezas mínimo</b>Mezcla modelos y tallas</div>
+    </div>
+  </section>
+
+  <section class="tiras">
+    <div class="tira"><b>Entregas en Juárez</b><span>Acordamos el punto por WhatsApp</span></div>
+    <div class="tira"><b>Envíos a todo México</b><span>Paquetería, guía el mismo día</span></div>
+    <div class="tira"><b>Mayoreo y menudeo</b><span>Desde 10 piezas precio de mayoreo</span></div>
+    <div class="tira"><b>Pedido en un mensaje</b><span>Se arma solo con lo que elijas</span></div>
+  </section>
+
+  <section id="catalogo">
+    <h2>Catálogo</h2>
+    <p class="sub">Elige piezas y el pedido se arma del lado derecho. Los precios de esta muestra son de ejemplo.</p>
+    <div class="cat" id="grid"></div>
+  </section>
+
+  <section class="bodega" id="bodega">
+    <img src="img/bodega.webp" alt="Rack de mercancía en bodega">
+    <div class="texto">
+      <h2>Bodega en Juárez</h2>
+      <p class="sub" style="margin-bottom:0">Para surtir tu negocio, escoger modelos y llevarte la mezcla que necesitas.</p>
+      <ul>
+        <li>Mayoreo desde 10 piezas, menudeo disponible.</li>
+        <li>Entregas personales en la ciudad y envíos a todo México.</li>
+        <li>Te paso la ubicación exacta y el horario por WhatsApp.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pedido" id="pedido">
+    <h2>Tu pedido</h2>
+    <p class="sub">Se envía a WhatsApp con modelos, cantidades y total.</p>
+    <div class="lineas" id="lineas"></div>
+    <div class="resumen">
+      <div class="tot">
+        <span id="piezas">0 piezas</span>
+        <b id="total">$0</b>
+      </div>
+      <button class="btn btn-ya" id="enviar">Mandar pedido por WhatsApp</button>
+    </div>
+    <p class="nota-legal">Faltan <b id="faltan">10</b> piezas para el mínimo de mayoreo. Los precios mostrados son de ejemplo para esta demostración.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="env dos">
+    <div>Pacholines Clothing · Ciudad Juárez, Chihuahua · 656 271 3968</div>
+    <div>Página de muestra hecha por Mi Local Digital</div>
+  </div>
+</footer>
+
+<a class="btn btn-ya flotante" id="ctaWpp3" href="#">WhatsApp</a>
+
+<script>
+  const WPP = "526562713968"; // número de Pacholines Clothing
+
+  const productos = [
+    {id:"p1", nombre:"Playera cuello redondo negra", precio:120, foto:"img/playera-negra.webp"},
+    {id:"p2", nombre:"Playera cuello redondo blanca", precio:120, foto:"img/playera-blanca.webp"},
+    {id:"p3", nombre:"Playera oversize", precio:150, foto:"img/playera-oversize.webp"},
+    {id:"p4", nombre:"Camiseta manga larga", precio:160, foto:"img/manga-larga.webp"},
+    {id:"p5", nombre:"Sudadera con capucha gris", precio:240, foto:"img/sudadera-gris.webp"},
+    {id:"p6", nombre:"Sudadera con capucha negra", precio:240, foto:"img/sudadera-negra.webp"},
+    {id:"p7", nombre:"Playera de rayas", precio:140, foto:"img/camiseta-rayas.webp"},
+    {id:"p8", nombre:"Gorra bordada", precio:90, foto:"img/gorra-negra.webp"},
+  ];
+
+  const carrito = new Map();
+  const $ = s => document.querySelector(s);
+  const money = n => "$" + n.toLocaleString("es-MX");
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  function pintarCatalogo(){
+    $("#grid").innerHTML = productos.map(p => `
+      <article class="item">
+        <div class="foto"><img src="${p.foto}" alt="${esc(p.nombre)}" loading="lazy"></div>
+        <div class="cuerpo">
+          <h3>${esc(p.nombre)}</h3>
+          <div class="precio">${money(p.precio)}<small>precio de ejemplo por pieza</small></div>
+          <div class="pie">
+            <button data-add="${p.id}">Agregar</button>
+            <span style="font-size:12px;color:#5c6470" id="q-${p.id}"></span>
+          </div>
+        </div>
+      </article>`).join("");
+  }
+
+  function pintarPedido(){
+    const filas = [...carrito.entries()].map(([id, n]) => {
+      const p = productos.find(x => x.id === id);
+      return `<div class="linea-p"><span><b>${esc(p.nombre)}</b> · ${n} × ${money(p.precio)}</span>
+        <button class="quitar" data-quitar="${id}">Quitar</button></div>`;
+    });
+    $("#lineas").innerHTML = filas.length ? filas.join("") : `<div class="vacio">Todavía no has agregado piezas.</div>`;
+    let piezas = 0, total = 0;
+    for (const [id, n] of carrito){
+      const p = productos.find(x => x.id === id);
+      piezas += n; total += p.precio * n;
+    }
+    $("#piezas").textContent = piezas + (piezas === 1 ? " pieza" : " piezas");
+    $("#total").textContent = money(total);
+    const faltan = Math.max(0, 10 - piezas);
+    $("#faltan").textContent = faltan;
+    productos.forEach(p => {
+      const el = $("#q-" + p.id);
+      if (el) el.textContent = carrito.get(p.id) ? carrito.get(p.id) + " en el pedido" : "";
+    });
+  }
+
+  function mensaje(){
+    const items = [...carrito.entries()].map(([id, n]) => {
+      const p = productos.find(x => x.id === id);
+      return `• ${n} × ${p.nombre} (${money(p.precio)} c/u)`;
+    });
+    let total = 0, piezas = 0;
+    for (const [id, n] of carrito){ const p = productos.find(x => x.id === id); total += p.precio * n; piezas += n; }
+    const saludo = "Hola, vi la página y quiero surtir mi negocio.";
+    if (!piezas) return saludo;
+    return saludo + "\n\n" + items.join("\n") + `\n\nTotal: ${piezas} piezas · ${money(total)}\n\n¿Me confirmas modelos disponibles, tallas y entrega?`;
+  }
+
+  function enlace(texto){
+    return "https://wa.me/" + WPP + "?text=" + encodeURIComponent(texto);
+  }
+
+  document.addEventListener("click", e => {
+    const add = e.target.closest("[data-add]");
+    if (add){
+      const id = add.dataset.add;
+      carrito.set(id, (carrito.get(id) || 0) + 1);
+      pintarPedido(); add.textContent = "Agregar otra";
+      return;
+    }
+    const quitar = e.target.closest("[data-quitar]");
+    if (quitar){ carrito.delete(quitar.dataset.quitar); pintarPedido(); return; }
+    if (e.target.closest("#enviar")){ window.open(enlace(mensaje()), "_blank"); }
+  });
+
+  ["#ctaWpp", "#ctaWpp2", "#ctaWpp3"].forEach(sel => {
+    const el = document.querySelector(sel);
+    el.href = enlace("Hola, quiero información de mayoreo y precios.");
+    el.target = "_blank";
+  });
+
+  pintarCatalogo(); pintarPedido();
+</script>
+</body>
+</html>
